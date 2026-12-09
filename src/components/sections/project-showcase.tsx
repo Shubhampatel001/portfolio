@@ -37,18 +37,19 @@ export function ProjectShowcase({ project, index }: { project: Project; index: n
         <p className="mt-1 text-sm text-[var(--color-text-muted)]">{project.tagline}</p>
 
         <div className="mt-6 space-y-4 text-[14px] leading-relaxed">
-          <div>
-            <span className="mb-1 block font-mono text-[11px] tracking-wide text-[var(--color-accent)]">
-              the problem
-            </span>
-            <p className="text-[var(--color-text-muted)]">{project.problem}</p>
-          </div>
-          <div>
-            <span className="mb-1 block font-mono text-[11px] tracking-wide text-[var(--color-accent)]">
-              what i did
-            </span>
-            <p className="text-[var(--color-text-muted)]">{project.solution}</p>
-          </div>
+          {[
+            ["the idea", project.idea],
+            ["the challenge", project.problem],
+            ["what i built", project.solution],
+            ["what i learned", project.learnings.join(". ") + "."],
+          ].map(([label, text]) =>
+            text ? (
+              <div key={label}>
+                <span className="mb-1 block font-mono text-[11px] tracking-wide text-[var(--color-accent)]">{label}</span>
+                <p className="text-[var(--color-text-muted)]">{text}</p>
+              </div>
+            ) : null
+          )}
         </div>
 
         <div className="mt-6 flex flex-wrap gap-2">

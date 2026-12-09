@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { zen } from "@/lib/fonts";
 import { profile } from "@/data/resume";
-import { PERSONA_IDS } from "@/lib/personas";
+import { DEFAULT_GUIDE, PERSONA_IDS } from "@/lib/personas";
 import "./globals.css";
 
-const themeScript = `try{var t=localStorage.getItem("theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t;if(localStorage.getItem("fx")==="calm")document.documentElement.dataset.fx="calm";var p=localStorage.getItem("persona");var ids=${JSON.stringify(PERSONA_IDS)};if(!p||(p!=="pixel"&&ids.indexOf(p)<0))document.documentElement.dataset.intro="1";else if(ids.indexOf(p)>-1)document.documentElement.dataset.persona=p}catch(e){document.documentElement.dataset.intro="1"}`;
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.dataset.theme=t;var ids=${JSON.stringify(PERSONA_IDS)};var q=new URLSearchParams(location.search).get("guide");if(q&&ids.indexOf(q)>-1)localStorage.setItem("persona",q);var p=localStorage.getItem("persona");if(!p||(p!=="pixel"&&ids.indexOf(p)<0))p=${JSON.stringify(DEFAULT_GUIDE)};if(ids.indexOf(p)>-1)document.documentElement.dataset.persona=p}catch(e){document.documentElement.dataset.persona=${JSON.stringify(DEFAULT_GUIDE)}}`;
 
 const siteUrl = "https://shubhampatel.dev";
 

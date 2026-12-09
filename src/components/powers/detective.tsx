@@ -8,7 +8,7 @@ import { projects, type Project } from "@/data/resume";
 const REVEAL_R = 200;
 
 /**
- * Batman: a case board. The page goes dark and a flashlight follows the pointer. Each featured
+ * Pennywise, the technical investigator: a case board. The page goes dark and a flashlight follows the pointer. Each featured
  * project is a clue pinned to the page; sweep the light over one to reveal it, link them with red
  * string, and open its case file (problem, solution, what was learned). Touch screens have no
  * pointer, so there every clue starts revealed and the dimming is skipped.

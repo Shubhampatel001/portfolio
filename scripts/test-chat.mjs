@@ -17,7 +17,7 @@ const load = async (name) => {
 const talk = await load("smalltalk.ts");
 const safety = await load("safety.ts");
 
-const personas = ["pixel", "naruto", "spiderman", "batman", "ghostface", "pennywise"];
+const personas = ["pixel", "naruto", "spiderman", "pennywise"];
 let fail = 0;
 const check = (name, ok, extra = "") => {
   if (!ok) fail++;

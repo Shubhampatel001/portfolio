@@ -162,63 +162,6 @@ function Spider({ u }: U) {
   );
 }
 
-/* ------------------------------------------------------------------ Batman */
-
-function Batman({ u, skin }: U & { skin: string }) {
-  return (
-    <>
-      <defs>
-        <Rad id={`${u}-bg`} a="#33465f" b="#0f1622" cy={0.3} r={0.9} />
-        <Rad id={`${u}-moon`} a="#fff6bf" b="#efc23a" cx={0.4} cy={0.4} r={0.7} />
-        <Lin id={`${u}-cowl`} a="#323a50" b="#0d1018" x2={0.6} y2={1} />
-        <Lin id={`${u}-cape`} a="#2a3347" b="#0f131c" />
-        <Lin id={`${u}-armor`} a="#5a677f" b="#2c3446" x2={0.6} y2={1} />
-        <clipPath id={`${u}-jc`}>
-          <path d="M35 50 L44 53.5 L50 49.5 L56 53.5 L65 50 Q64 64 50 70.5 Q36 64 35 50Z" />
-        </clipPath>
-      </defs>
-      <rect x="-12" y="-12" width="124" height="124" fill={`url(#${u}-bg)`} />
-      <circle cx="69" cy="27" r="22" fill="#f2cf55" opacity=".18" />
-      <circle cx="69" cy="27" r="18" fill={`url(#${u}-moon)`} />
-      <circle cx="63" cy="22" r="3" fill="#e8b92c" opacity=".5" />
-      <circle cx="74" cy="33" r="2" fill="#e8b92c" opacity=".45" />
-      {/* skyline */}
-      <path d="M0 84 V66 H7 V60 H14 V70 H19 V56 H26 V66 H30 V84Z M70 84 V64 H76 V58 H83 V68 H88 V54 H95 V62 H100 V84Z" fill="#0a0e16" />
-      <path d="M10 62 H11 M21 59 H22 M79 61 H80 M91 58 H92" stroke="#f2cf55" strokeWidth="1.4" opacity=".7" />
-
-      {/* cape and armour */}
-      <path d="M4 100 L9 66 Q22 56 36 66 L30 100Z M96 100 L91 66 Q78 56 64 66 L70 100Z" fill={`url(#${u}-cape)`} {...S} />
-      <path d="M14 96 L17 74 M24 96 L25 76 M86 96 L83 74 M76 96 L75 76" stroke="#0a0d14" strokeWidth="1.2" opacity=".7" />
-      <path d={SHOULDERS} fill={`url(#${u}-armor)`} {...S} />
-      <path d="M20 84 Q34 74 46 74 M80 84 Q66 74 54 74" fill="none" stroke="#8c9ab4" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M30 90 Q50 80 70 90 M34 97 Q50 90 66 97" fill="none" stroke="#1d2433" strokeWidth="1.3" />
-      <path d="M26 74 L36 66 L42 76Z M74 74 L64 66 L58 76Z" fill="#202737" {...S} />
-
-      {/* neck and cowl */}
-      <rect x="43" y="58" width="14" height="17" rx="4" fill="#d9ab82" {...S} />
-      <path d="M33 31 L30 5 L42 23 Q50 20 58 23 L70 5 L67 31 L68 46 Q67 58 50 66 Q33 58 32 46Z" fill={`url(#${u}-cowl)`} {...S} />
-      <path d="M31.5 12 L30.5 7 L38 19Z" fill="#6f7d99" opacity=".8" />
-      <path d="M36 28 Q50 22 64 28" fill="none" stroke="#454f68" strokeWidth="1.2" opacity=".8" />
-
-      {/* jaw */}
-      <path d="M35 50 L44 53.5 L50 49.5 L56 53.5 L65 50 Q64 64 50 70.5 Q36 64 35 50Z" fill={skin} />
-      <g clipPath={`url(#${u}-jc)`}>
-        <path d="M52 48 L70 48 L70 76 L40 76 Q58 66 52 48Z" fill="#c99a72" />
-        <path d="M37 60 Q50 72 63 60 L63 76 L37 76Z" fill="#000" opacity=".08" />
-      </g>
-      <path d="M35 50 L44 53.5 L50 49.5 L56 53.5 L65 50 Q64 64 50 70.5 Q36 64 35 50Z" fill="none" {...S} />
-      <path d="M44 61.5 Q50 58.5 56 61.5" fill="none" stroke="#7b4a3a" strokeWidth="1.9" strokeLinecap="round" />
-      <path d="M46 66 Q50 67.5 54 66" fill="none" stroke="#a97a58" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M48.5 55 Q50 57 51.5 55" fill="none" stroke="#a97a58" strokeWidth="1.2" strokeLinecap="round" />
-
-      {/* eyes */}
-      <path d="M35 36.5 L48 43.5 M65 36.5 L52 43.5" stroke={INK} strokeWidth="3.4" strokeLinecap="round" />
-      <path d="M36 41.5 L47.5 45.5 L47.5 49 L37 47.5Z M64 41.5 L52.5 45.5 L52.5 49 L63 47.5Z" fill="#fafafa" {...S} strokeWidth="1.7" />
-      <path d="M40 43.6 L46 46 M60 43.6 L54 46" stroke="#cfe6ff" strokeWidth="1.2" />
-    </>
-  );
-}
-
 /* --------------------------------------------------------------- Pennywise */
 
 function Pennywise({ u, skin }: U & { skin: string }) {
@@ -281,67 +224,17 @@ function Pennywise({ u, skin }: U & { skin: string }) {
   );
 }
 
-/* --------------------------------------------------------------- Ghostface */
-
-function Ghost({ u }: U) {
-  return (
-    <>
-      <defs>
-        <Rad id={`${u}-bg`} a="#ff3340" b="#9c0710" cy={0.4} r={0.85} />
-        <Lin id={`${u}-mask`} a="#ffffff" b="#d6d3ca" x2={0.7} y2={1} />
-        <Lin id={`${u}-blade`} a="#ffffff" b="#a8b0be" x2={1} y2={0.5} />
-        <Lin id={`${u}-hood`} a="#2a2733" b="#08070b" x2={0.5} y2={1} />
-        <clipPath id={`${u}-mk`}>
-          <path d="M47 26 Q58 20 69 26 Q72 52 66 70 Q58 84 50 70 Q44 52 47 26Z" />
-        </clipPath>
-      </defs>
-      <rect x="-12" y="-12" width="124" height="124" fill={`url(#${u}-bg)`} />
-      <path d="M50 -10 L50 110 M0 50 H100 M-5 -5 L105 105 M105 -5 L-5 105" stroke="#000" strokeOpacity=".1" strokeWidth="3" />
-      <circle cx="58" cy="44" r="36" fill="#000" opacity=".14" />
-
-      {/* robe and hood */}
-      <path d="M16 100 L20 78 Q26 66 38 63 L82 64 Q92 72 94 100Z" fill={`url(#${u}-hood)`} {...S} />
-      <path d="M34 66 Q34 16 58 12 Q82 16 82 66 L94 100 L24 100Z" fill={`url(#${u}-hood)`} {...S} />
-      <path d="M38 40 Q37 22 52 16 M76 30 Q80 46 79 62 M44 84 Q52 90 60 100 M72 80 Q76 90 80 100" fill="none" stroke="#4a4656" strokeWidth="1.4" strokeLinecap="round" />
-
-      {/* gloved hand and the raised knife */}
-      <path d="M14 66 H32 V80 H14Z" fill="#14121a" {...S} />
-      <path d="M16 70 H30 M16 74.5 H30" stroke="#3a3744" strokeWidth="1.2" />
-      <path d="M13 62 H33 V66.5 H13Z" fill="#8d95a3" {...S} />
-      <path d="M17.5 62 L24.5 24 Q32 44 29.5 62Z" fill={`url(#${u}-blade)`} {...S} />
-      <path d="M22 58 L25 36" stroke="#8a93a4" strokeWidth="1.3" strokeLinecap="round" />
-      <path d="M27 56 L27.5 42" stroke="#fff" strokeWidth="1.3" strokeLinecap="round" opacity=".9" />
-
-      {/* the mask */}
-      <path d="M47 26 Q58 20 69 26 Q72 52 66 70 Q58 84 50 70 Q44 52 47 26Z" fill="#cfccc2" />
-      <g clipPath={`url(#${u}-mk)`}>
-        <path d="M45 24 Q55 19 66 24 Q69 50 63 68 Q57 80 50 69 Q45 52 45 24Z" fill={`url(#${u}-mask)`} />
-        <path d="M49 30 Q50 44 52 58" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".9" />
-      </g>
-      <path d="M47 26 Q58 20 69 26 Q72 52 66 70 Q58 84 50 70 Q44 52 47 26Z" fill="none" {...S} />
-      <path d="M48.5 37 Q54 32.5 56.5 39 Q56.5 48 52 51 Q47.5 45 48.5 37Z M67.5 37 Q62 32.5 59.5 39 Q59.5 48 64 51 Q68.5 45 67.5 37Z" fill={INK} />
-      <path d="M51 38.5 Q53 37 54 39.5" stroke="#6b6674" strokeWidth="1.1" fill="none" strokeLinecap="round" />
-      <path d="M58 50.5 Q60.5 53.5 58 56.5 Q55.5 53.5 58 50.5Z" fill={INK} />
-      <path d="M53.5 61 Q58 58 62.5 61 Q64 72 58 78 Q52 72 53.5 61Z" fill={INK} />
-    </>
-  );
-}
-
 /** Per-guide framing inside the badge: [scale, shift down]. */
 const FRAME: Record<string, [number, number]> = {
   naruto: [1.0, 5],
   spiderman: [1.1, 0],
-  batman: [1.0, 5],
   pennywise: [0.97, 4],
-  ghostface: [1.06, 0],
 };
 
 const SCENE: Record<string, React.ComponentType<U & { skin: string }>> = {
   naruto: Naruto,
   spiderman: Spider,
-  batman: Batman,
   pennywise: Pennywise,
-  ghostface: Ghost,
 };
 
 /** Flat-vector bust on a coloured badge. Without an id, a neutral assistant silhouette is drawn. */

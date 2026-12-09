@@ -16,6 +16,16 @@ export const profile = {
     "Software Engineer at LTIMindtree specializing in full-stack and Guidewire PolicyCenter development within the P&C insurance domain, with hands-on expertise in Java, Spring Boot, Angular, React, Next.js, and REST APIs. I build scalable applications, improve user experiences, and collaborate across teams to turn business requirements into reliable software.",
   currentFocus:
     "Full-stack engineering across Spring Boot, Angular and React, with a growing focus on GenAI/RAG systems — building retrieval pipelines, vector search, and applied ML on top of production-grade backends.",
+  /** Three words Shubham uses for himself. */
+  traits: ["Curious", "Disciplined", "Practical"],
+  /** The About story, in his own words. */
+  story: [
+    "I studied Computer Science at KIIT, where I became interested in building things with code. What started as learning programming gradually turned into a habit of experimenting with ideas, developing applications, and understanding how things work under the hood.",
+    "Today, I work across full-stack engineering and digital insurance platforms, building with Java, Spring Boot, React, Angular, and Guidewire. Outside enterprise development, I enjoy exploring AI, experimenting with machine learning, and turning side-project ideas into working products.",
+    "Beyond code, I'm drawn to the outdoors. Mountaineering, trekking, and running have taught me patience, consistency, and the value of showing up even when things get difficult.",
+    "I'm still learning, still building, and aiming to become an engineer who can take an idea from a rough sketch to a product people genuinely use.",
+  ],
+  outsideWork: ["Running", "Mountaineering and trekking", "Video editing", "Youth Red Cross and animal-welfare volunteering"],
   stats: [
     { label: "Full-stack apps shipped", value: "3+" },
     { label: "Team led (FarmAid Gladiator)", value: "5" },
@@ -82,6 +92,8 @@ export type Project = {
   name: string;
   tagline: string;
   duration: string;
+  /** Why it was built, one or two sentences. TODO(owner): confirm wording; written from the repo descriptions. */
+  idea?: string;
   problem: string;
   solution: string;
   learnings: string[];
@@ -166,6 +178,8 @@ export const projects: Project[] = [
     name: "FarmAid",
     tagline: "Agricultural loan schemes: browse, apply, track",
     duration: "Oct 2026",
+    idea:
+      "To simplify how agricultural loan schemes are discovered and managed, with one workflow for farmers and another for loan officers. Shubham led a five-member team on it.",
     problem:
       "Farmers need one place to find agricultural loan schemes, apply online and follow the status of their applications, while loan officers need to manage schemes and decide on applications.",
     solution:
@@ -205,6 +219,8 @@ export const projects: Project[] = [
     name: "Legal Docs",
     tagline: "Legal-document management web application",
     duration: "Jan 2023",
+    idea:
+      "To give people an organised way to create and manage legal documents.",
     problem:
       "Legal documents need to be easy to access and manage within a single, clear workflow.",
     solution:
@@ -224,6 +240,8 @@ export const projects: Project[] = [
     name: "Perplexa Chat",
     tagline: "AI-powered RAG-based search assistant",
     duration: "Dec 2024 – Apr 2025",
+    idea:
+      "To explore how AI can make large collections of information easier to search: ingestion, chunking, embeddings, retrieval and RAG.",
     problem:
       "Searching across large, unstructured knowledge bases (10,000+ document entries) was slow and imprecise, with no way to ask natural-language questions over the corpus.",
     solution:
@@ -245,6 +263,8 @@ export const projects: Project[] = [
     name: "EvoDrive",
     tagline: "Genetic algorithm for autonomous driving",
     duration: "Jul 2024 – Nov 2024",
+    idea:
+      "To ask whether an agent can learn to navigate by evolution, using genetic algorithms, simulation and pathfinding.",
     problem:
       "Autonomous navigation in a simulated environment needed to learn obstacle avoidance and efficient pathfinding without hand-coded rules for every scenario.",
     solution:
@@ -267,6 +287,8 @@ export const projects: Project[] = [
     name: "Flappy Bird with NEAT",
     tagline: "Neuro-evolution agent that learns to play",
     duration: "Jan 2024 – May 2024",
+    idea:
+      "To see a neural network learn a game through evolution rather than hand-written rules, using NEAT and a fitness function.",
     problem:
       "Teaching an agent to play Flappy Bird with zero human input after training, using an evolving neural network rather than fixed rules.",
     solution:
@@ -286,6 +308,12 @@ export const projects: Project[] = [
     mediaFit: "contain",
   },
 ];
+
+/** The featured projects in the order they are told: AI first, then the team project, then the algorithms. */
+const FEATURED_ORDER = ["perplexa-chat", "farmaid", "evodrive", "flappy-bird-neat", "legal-docs"];
+export const featuredProjects = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => FEATURED_ORDER.indexOf(a.slug) - FEATURED_ORDER.indexOf(b.slug));
 
 export const skills = {
   Languages: ["Java", "Gosu", "Python", "C++", "JavaScript", "TypeScript"],

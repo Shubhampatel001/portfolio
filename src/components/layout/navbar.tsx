@@ -1,19 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 const NAV_ITEMS = [
+  { id: "journey", label: "journey" },
   { id: "projects", label: "work" },
   { id: "experience", label: "experience" },
-  { id: "about", label: "about" },
+  { id: "about", label: "beyond code" },
   { id: "contact", label: "contact" },
 ];
 
 export function Navbar() {
   const [active, setActive] = useState("");
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,7 +35,10 @@ export function Navbar() {
     return () => io.disconnect();
   }, []);
 
-  const go = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const go = (id: string) => {
+    setOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  };
 
   return (
     <header
@@ -62,8 +68,45 @@ export function Navbar() {
             </button>
           ))}
           <ThemeToggle />
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((v) => !v)}
+            className="grid h-9 w-9 place-items-center rounded-full text-[var(--color-text)] sm:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </nav>
       </div>
+      {open && (
+        <div
+          id="mobile-menu"
+          className="border-t border-[var(--color-border)] bg-[var(--color-bg)]/95 px-6 pb-4 pt-2 backdrop-blur-md sm:hidden"
+        >
+          {NAV_ITEMS.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => go(item.id)}
+              className={cn(
+                "block w-full rounded-lg px-3 py-3 text-left text-base",
+                active === item.id ? "font-medium text-[var(--color-text)]" : "text-[var(--color-text-muted)]"
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-2 block rounded-lg bg-[var(--color-text)] px-3 py-3 text-center text-base font-medium text-[var(--color-bg)]"
+          >
+            Resume
+          </a>
+        </div>
+      )}
     </header>
   );
 }

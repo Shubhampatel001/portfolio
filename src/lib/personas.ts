@@ -1,104 +1,88 @@
-// Guide data shared by the intro screen, the dock and the avatar art.
-// Avatars are original flat-vector busts drawn in one shared style (bold ink outline, two-tone fills,
-// an expressive face on a coloured badge). They use character cues only: no logos, emblems or official art.
-// Names are labels. Model voices live server-side in chat-prompt.ts. Site palettes (light + dark) and
-// backdrops are keyed by id in globals.css and src/components/backdrops.
+// The three guides. They differ in manner and in which part of Shubham's story they lead with, never in
+// the facts they know: every guide answers from the same knowledge base (see chat-prompt.ts).
+// Avatars are original flat-vector busts in one shared style (bold ink outline, two-tone fills, an
+// expressive face on a coloured badge). They use character cues only: no logos, emblems or official art,
+// and they are easy to replace with original artwork later (src/components/ui/persona-avatar.tsx).
+// Site palettes (light + dark) and backdrops are keyed by id in globals.css and src/components/backdrops.
 
-export type PowerId = "clones" | "brief" | "kit" | "swing" | "balloons" | "quiz" | "detective" | "journey";
+export type PowerId = "clones" | "brief" | "swing" | "detective";
 
 export type Persona = {
   id: string;
   name: string;
-  /** Where the character comes from, shown small on the intro card. */
+  /** Where the character comes from, shown small in the guide switcher. */
   origin: string;
-  /** One line shown on the intro card: how this guide talks. */
+  /** The guide's job, e.g. "The Friendly Guide". */
+  role: string;
+  /** One line on how this guide talks. */
   temperament: string;
-  greeting: string;
+  /** Short welcome line shown at the top of an empty conversation. */
+  welcome: string;
   skin: string;
-  /** Colours for this guide's card on the intro screen (fixed, so every card looks right in either theme). */
-  tone: { bg: string; fg: string; accent: string; pattern: string };
   power: { id: PowerId; label: string; blurb: string };
+  /** The questions offered on an empty conversation (five, most useful first). */
+  suggestions: string[];
 };
 
+/** The neutral "no character" choice. */
 export const DEFAULT_PERSONA = "pixel";
 
-export const NEUTRAL = { id: DEFAULT_PERSONA, name: "Assistant" };
+/** The guide every first-time visitor meets. */
+export const DEFAULT_GUIDE = "spiderman";
+
+export const NEUTRAL = { id: DEFAULT_PERSONA, name: "Assistant", role: "AI assistant" };
 
 export const PERSONAS: Persona[] = [
-  {
-    id: "naruto",
-    name: "Naruto",
-    origin: "Anime",
-    temperament: "Warm and relentless. Explains until it clicks.",
-    greeting: "Ask me anything. I won't stop until you get a clear answer.",
-    skin: "#ffd9b3",
-    tone: {
-      bg: "#f59e0b",
-      fg: "#1b1208",
-      accent: "#1b2250",
-      pattern: "repeating-radial-gradient(circle at 80% 12%, rgba(27,18,8,.13) 0 2px, transparent 2px 26px)",
-    },
-    power: { id: "clones", label: "Shadow clones", blurb: "See every project running at once." },
-  },
   {
     id: "spiderman",
     name: "Spider-Man",
     origin: "Superhero",
-    temperament: "Quippy and self-deprecating. Swings you through the page.",
-    greeting: "Friendly neighbourhood guide here. Ask away, I only bite when provoked.",
+    role: "The Friendly Guide",
+    temperament: "Witty and approachable, like a helpful engineering friend.",
+    welcome: "I'm an AI guide to Shubham's work. Ask me anything, or let me show you around.",
     skin: "#ffd9b3",
-    tone: {
-      bg: "#2744b8",
-      fg: "#ffffff",
-      accent: "#ff4a57",
-      pattern: "radial-gradient(rgba(255,255,255,.2) 1.5px, transparent 1.8px) 0 0 / 14px 14px",
-    },
-    power: { id: "swing", label: "Web-swing tour", blurb: "A guided swing through the whole page." },
+    power: { id: "swing", label: "Guided tour", blurb: "A narrated swing through the best of the page." },
+    suggestions: [
+      "Tell me about Shubham's engineering journey.",
+      "Which project best demonstrates his skills?",
+      "What has he built using AI?",
+      "What is his experience with full-stack development?",
+      "What kind of opportunities is he looking for?",
+    ],
   },
   {
-    id: "batman",
-    name: "Batman",
-    origin: "Superhero",
-    temperament: "Terse and brooding. Dry, but never wrong.",
-    greeting: "Ask. I'll keep it short.",
-    skin: "#f0c9a2",
-    tone: {
-      bg: "#121a26",
-      fg: "#eef1f6",
-      accent: "#f5c518",
-      pattern: "repeating-linear-gradient(105deg, rgba(238,241,246,.09) 0 1px, transparent 1px 16px)",
-    },
-    power: { id: "detective", label: "Detective mode", blurb: "Sweep the light, find every clue, open the case files." },
+    id: "naruto",
+    name: "Naruto",
+    origin: "Anime",
+    role: "The Motivator",
+    temperament: "Energetic and encouraging. Tells the story of how he got here.",
+    welcome: "I'm an AI guide to Shubham's journey: how he got here, what he's learning and where he's headed.",
+    skin: "#ffd9b3",
+    power: { id: "clones", label: "All projects", blurb: "See every project side by side." },
+    suggestions: [
+      "Tell me about Shubham's engineering journey.",
+      "What is he learning right now?",
+      "What is he like beyond coding?",
+      "What has he built using AI?",
+      "What kind of opportunities is he looking for?",
+    ],
   },
   {
     id: "pennywise",
     name: "Pennywise",
     origin: "Horror",
-    temperament: "Playful menace. Sing-song, but the answers are straight.",
-    greeting: "Hello there! Everything down here floats. Ask me about Shubham.",
+    role: "The Technical Investigator",
+    temperament: "Analytical and observant, with a hint of mischief. Digs into the details.",
+    welcome: "I'm an AI guide to the technical side of Shubham's work: the decisions, challenges and trade-offs.",
     skin: "#e6e8ec",
-    tone: {
-      bg: "#2d4a4d",
-      fg: "#f6efde",
-      accent: "#ff5a3c",
-      pattern: "radial-gradient(rgba(255,90,60,.22) 5px, transparent 5.5px) 0 0 / 38px 38px",
-    },
-    power: { id: "balloons", label: "Pop a balloon", blurb: "Every balloon floats up a skill or an achievement." },
-  },
-  {
-    id: "ghostface",
-    name: "Ghostface",
-    origin: "Horror",
-    temperament: "Teasing and curious. Likes asking you questions back.",
-    greeting: "Hello. So, what are you hiring for?",
-    skin: "#f2f0ea",
-    tone: {
-      bg: "#d90f1c",
-      fg: "#ffffff",
-      accent: "#111111",
-      pattern: "repeating-linear-gradient(90deg, rgba(0,0,0,.12) 0 1px, transparent 1px 22px)",
-    },
-    power: { id: "quiz", label: "Take the quiz", blurb: "Answer two questions and get matched to a project." },
+    power: { id: "detective", label: "Investigate", blurb: "Sweep the light across his projects and open the case files." },
+    suggestions: [
+      "Which project has the most interesting technical challenge?",
+      "What did he learn from building Perplexa?",
+      "What did EvoDrive teach him about genetic algorithms?",
+      "What is his experience with full-stack development?",
+      "What has he built using AI?",
+    ],
   },
 ];
 

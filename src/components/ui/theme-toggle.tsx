@@ -10,7 +10,7 @@ function subscribe(cb: () => void) {
   return () => obs.disconnect();
 }
 
-const getTheme = () => document.documentElement.dataset.theme ?? "light";
+const getTheme = () => document.documentElement.dataset.theme ?? "dark";
 
 export function ThemeToggle({ className, tipSide = "bottom" }: { className?: string; tipSide?: "top" | "bottom" }) {
   const theme = useSyncExternalStore(subscribe, getTheme, () => "light");
