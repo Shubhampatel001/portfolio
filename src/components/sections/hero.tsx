@@ -1,11 +1,12 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Zap } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, MessageCircle, Zap } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/brand-icons";
 import { PersonaAvatar } from "@/components/ui/persona-avatar";
+import { GuideSwitcher } from "@/components/chat/guide-switcher";
 import { getPersonaById } from "@/lib/personas";
-import { usePersona } from "@/lib/persona-store";
+import { setPersona, usePersona } from "@/lib/persona-store";
 import { profile } from "@/data/resume";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -48,18 +49,27 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-3"
           >
             <a
-              href="#contact"
+              href="#projects"
               className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--color-accent)] px-6 text-sm font-medium text-[var(--color-on-accent)] transition-transform hover:-translate-y-0.5"
             >
-              Get in touch <ArrowUpRight size={16} />
+              Explore projects <ArrowUpRight size={16} />
             </a>
             <a
               href="/resume.pdf"
               download
               className="inline-flex h-11 items-center rounded-full border border-[var(--color-text)] px-6 text-sm font-medium text-[var(--color-text)] transition-colors hover:bg-[var(--color-text)] hover:text-[var(--color-bg)]"
             >
-              Download resume
+              Resume
             </a>
+            <a href="#contact" className="inline-flex h-11 items-center px-3 text-sm font-medium text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4">
+              Contact
+            </a>
+            <button
+              onClick={() => window.dispatchEvent(new CustomEvent("guide-power", { detail: { id: "brief" } }))}
+              className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-[var(--color-text)] underline decoration-[var(--color-accent)] decoration-2 underline-offset-4"
+            >
+              <Zap size={14} /> 60-second brief
+            </button>
             <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="rounded-full p-2.5 text-[var(--color-text)] hover:bg-[var(--color-surface-hover)]">
               <GithubIcon size={20} />
             </a>
@@ -69,35 +79,26 @@ export function Hero() {
           </motion.div>
         </div>
 
-        {/* The guide, large. Swaps with the chosen persona. A personal photo can live here instead. */}
-        {persona && (
-          <div className="relative mx-auto w-full max-w-[300px] lg:ml-auto">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={persona.id}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.35, ease }}
-              >
-                <div className="aspect-square w-full [&>svg]:h-full [&>svg]:w-full">
-                  <PersonaAvatar id={persona.id} size={400} />
-                </div>
-                <p className="mt-5 text-sm leading-relaxed text-[var(--color-text-muted)]">
-                  <span className="font-bold text-[var(--color-text)]">{persona.name}</span> is showing you around.{" "}
-                  {persona.power.blurb}
-                </p>
-                <button
-                  data-tip={persona.power.blurb}
-                  onClick={() => window.dispatchEvent(new CustomEvent("guide-power", { detail: { id: persona.power.id } }))}
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--color-accent)] px-4 py-2 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)]"
-                >
-                  <Zap size={14} /> {persona.power.label}
-                </button>
-              </motion.div>
-            </AnimatePresence>
+        {/* The guide is a small, optional companion: the proof (projects, resume, contact) stays first. */}
+        <aside aria-label="Your guide" className="mx-auto w-full max-w-[320px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 lg:ml-auto">
+          <div className="flex items-center gap-3">
+            <PersonaAvatar id={personaId} size={64} />
+            <div className="min-w-0">
+              <p className="text-sm font-semibold">{persona?.name ?? "Assistant"}</p>
+              <p className="text-xs text-[var(--color-text-muted)]">{persona?.role ?? "AI assistant"}</p>
+            </div>
           </div>
-        )}
+          <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-muted)]">
+            An AI guide that answers questions about my work, using only what is on this site.
+          </p>
+          <button
+            onClick={() => window.dispatchEvent(new CustomEvent("guide-open"))}
+            className="mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[var(--color-accent)] px-4 text-sm font-medium text-[var(--color-accent)] transition-colors hover:bg-[var(--color-accent)] hover:text-[var(--color-on-accent)]"
+          >
+            <MessageCircle size={14} /> Ask a question
+          </button>
+          <GuideSwitcher value={personaId} onChange={setPersona} className="mt-4" />
+        </aside>
       </div>
     </section>
   );

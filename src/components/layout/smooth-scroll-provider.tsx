@@ -8,7 +8,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
+    // Touch devices keep native momentum scrolling; Lenis only smooths wheel input.
+    const isTouch = window.matchMedia("(pointer: coarse), (hover: none)").matches;
+    if (prefersReducedMotion || isTouch) return;
 
     const lenis = new Lenis({
       duration: 1.1,
