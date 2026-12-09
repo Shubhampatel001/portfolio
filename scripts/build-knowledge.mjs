@@ -21,6 +21,9 @@ const add = (source, title, text) =>
 add("resume", "About Shubham Patel",
   `${profile.name} is a ${profile.role} (${profile.focus}) based in ${profile.location}.\n${profile.summary}\nCurrent focus: ${profile.currentFocus}\nHighlights: ${profile.stats.map((s) => `${s.label}: ${s.value}`).join("; ")}.\nEmail: ${profile.email}. GitHub: ${profile.links.github}. LinkedIn: ${profile.links.linkedin}.`);
 
+add("resume", "Shubham's story and personality",
+  `${profile.name} is from Raigarh, Chhattisgarh. He describes himself in three words: ${profile.traits.join(", ").toLowerCase()}.\n${profile.story.join("\n")}\nOutside work: ${profile.outsideWork.join("; ")}.`);
+
 for (const e of experience) {
   add("resume", `Experience: ${e.role} at ${e.company}`,
     `${e.role} at ${e.company} (${e.duration}).\n${e.points.map((p) => `- ${p}`).join("\n")}\nTech: ${e.tech.join(", ")}.`);
